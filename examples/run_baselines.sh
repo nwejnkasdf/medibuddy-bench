@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The leaderboard's Codex baselines: gpt-6.2-sol and gpt-6.2-astra at reasoning effort low, medium and xhigh
+# The leaderboard's Codex baselines: gpt-6.2-sol and gpt-6.2-astra at reasoning effort low and medium
 # on the full test set, with the settings used for the "Example: Codex ..." rows.
 #   bash examples/run_baselines.sh            # both models, one after the other
 #   bash examples/run_baselines.sh sol        # one model (we ran sol and astra at the same time)
@@ -9,7 +9,7 @@ cd "$(dirname "$0")/.."
 PY="${PYTHON:-python}"
 export PYTHONIOENCODING=utf-8
 for m in ${*:-sol astra}; do
-  for e in low medium xhigh; do
+  for e in low medium; do
     run="codex-$m-$e"
     for pass in 1 2; do  # the second pass re-runs items that still have no usable answer
       "$PY" examples/run_codex.py --split test --run "$run" --model "gpt-6.2-$m" --effort "$e" \

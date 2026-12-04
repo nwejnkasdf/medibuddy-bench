@@ -18,14 +18,14 @@ prompt, nothing tuned on the test set. Use them as a starting point or as the sc
 | --- | --- |
 | Agent | Codex CLI 0.173.0 logged in with a ChatGPT plan; `codex exec --ignore-user-config --sandbox workspace-write --ephemeral`, no approval prompts |
 | Models | `gpt-6.2-sol`, `gpt-6.2-astra` |
-| Reasoning effort | `low`, `medium`, `xhigh` (6 runs) |
+| Reasoning effort | `low`, `medium` (4 runs) |
 | Items | Full test set, 1,125 items, a fresh session for each |
 | Parallel sessions | 8 at first, up to 24 while the service does not throttle |
 | Timeout | 30 minutes per item |
 | Failed items | Up to 3 tries; a second pass re-runs items still without a usable answer. What remains empty is submitted as is (a miss) |
 
 ```bash
-bash examples/run_baselines.sh sol      # gpt-6.2-sol: low, medium, xhigh
+bash examples/run_baselines.sh sol      # gpt-6.2-sol: low, medium
 bash examples/run_baselines.sh astra    # gpt-6.2-astra
 ```
 
@@ -59,5 +59,5 @@ Without it Codex rejects every shell command and the agent answers with an empty
 ## 한국어 요약
 
 - 리더보드의 `Example: Codex ...` 행은 이 폴더 코드로 돌린 베이스라인입니다. 문항마다 Codex 세션 1개, 고정 프롬프트 1개, 테스트셋 튜닝 없음.
-- 설정: gpt-6.2-sol·astra × low·medium·xhigh, 테스트 1,125문항 전체, 문항당 30분 제한, 실패 문항 재시도. `run_baselines.sh`가 이 설정 그대로입니다.
+- 설정: gpt-6.2-sol·astra × low·medium, 테스트 1,125문항 전체, 문항당 30분 제한, 실패 문항 재시도. `run_baselines.sh`가 이 설정 그대로입니다.
 - `run_claude_code.py`는 같은 방식의 Claude Code 버전이고, 리더보드 행에는 쓰지 않았습니다.
