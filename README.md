@@ -117,7 +117,7 @@ grows while nothing is throttled and halves when the service throttles. Create `
 
 ```bash
 python examples/run_codex.py --split practice --run codex-sol-low --model gpt-6.2-sol --effort low --limit 4
-python examples/run_codex.py --split test --run codex-sol-low --model gpt-6.2-sol --effort low --workers 8 --max-workers 24
+python examples/run_codex.py --split test --run codex-sol-low --model gpt-6.2-sol --effort low --workers 8 --max-workers 12
 python examples/run_claude_code.py --split test --run cc-opus-low --model claude-opus-5-5 --effort low --workers 4
 ```
 

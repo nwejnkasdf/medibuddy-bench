@@ -20,7 +20,7 @@ prompt, nothing tuned on the test set. Use them as a starting point or as the sc
 | Models | `gpt-6.2-sol`, `gpt-6.2-astra` |
 | Reasoning effort | `low`, `medium` (4 runs) |
 | Items | Full test set, 1,125 items, a fresh session for each |
-| Parallel sessions | 8 at first, up to 24 while the service does not throttle |
+| Parallel sessions | 8 at first, up to 12 while the service does not throttle (24 was no faster) |
 | Timeout | 30 minutes per item |
 | Failed items | Up to 3 tries; a second pass re-runs items still without a usable answer. What remains empty is submitted as is (a miss) |
 
@@ -33,7 +33,7 @@ Each run ends in `runs/codex-<model>-<effort>/answers.jsonl`, checked with `harn
 submitted as `Example: Codex gpt-6.2-<model> (<effort>)`. A single setting:
 
 ```bash
-python examples/run_codex.py --split test --run codex-sol-low --model gpt-6.2-sol --effort low --workers 8 --max-workers 24 --timeout 1800
+python examples/run_codex.py --split test --run codex-sol-low --model gpt-6.2-sol --effort low --workers 8 --max-workers 12 --timeout 1800
 ```
 
 Try a few practice items first (`--split practice --limit 4`) and score them with `harness/score.py`.

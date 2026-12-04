@@ -13,7 +13,7 @@ for m in ${*:-sol astra}; do
     run="codex-$m-$e"
     for pass in 1 2; do  # the second pass re-runs items that still have no usable answer
       "$PY" examples/run_codex.py --split test --run "$run" --model "gpt-6.2-$m" --effort "$e" \
-        --workers 8 --max-workers 24 --timeout 1800
+        --workers 8 --max-workers 12 --timeout 1800
     done
     "$PY" harness/check_answers.py --split test --answers "runs/$run/answers.jsonl" --ask-logs "runs/$run/ask"
   done

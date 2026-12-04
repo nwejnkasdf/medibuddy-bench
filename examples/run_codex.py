@@ -1,7 +1,7 @@
 """Naive example: Codex solves each item non-interactively (`codex exec`).
 
   python examples/run_codex.py --split practice --run codex-sol-low --model gpt-6.2-sol --effort low
-  python examples/run_codex.py --split test --run codex-sol-low --model gpt-6.2-sol --effort low --workers 8 --max-workers 24
+  python examples/run_codex.py --split test --run codex-sol-low --model gpt-6.2-sol --effort low --workers 8 --max-workers 12
 
 Needs the Codex CLI (`npm install -g @openai/codex`, 0.173 or later for the gpt-6.2 models) logged in.
 Runs with `--ignore-user-config`, so MCP servers and plugins from your Codex settings are not loaded.
