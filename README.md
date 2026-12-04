@@ -121,8 +121,9 @@ python examples/run_codex.py --split test --run codex-sol-low --model gpt-6.2-so
 python examples/run_claude_code.py --split test --run cc-opus-low --model claude-opus-5-5 --effort low --workers 4
 ```
 
-The output `runs/<run>/answers.jsonl` is ready to check and submit. The leaderboard lists the Codex
-runs as `Example: ...`.
+The output `runs/<run>/answers.jsonl` is ready to check and submit. The leaderboard's `Example: ...` rows
+are baselines run with this code; [examples/README.md](examples/README.md) gives their exact settings and
+`examples/run_baselines.sh` reruns them.
 
 `examples/candidates.py` is the lookup helper the runners tell the agent about. It only lists data:
 

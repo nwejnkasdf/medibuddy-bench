@@ -5,8 +5,9 @@
 
 Needs the Codex CLI (`npm install -g @openai/codex`, 0.173 or later for the gpt-6.2 models) logged in.
 Runs with `--ignore-user-config`, so MCP servers and plugins from your Codex settings are not loaded.
-The agent works in a workspace-write sandbox (it writes its ask log). Token use per item is saved with
-the item. Output: runs/<run>/answers.jsonl, ready to submit.
+The agent works in a workspace-write sandbox (it writes its ask log) with no approval prompts; on Windows
+the sandbox mode is set explicitly (default unelevated). Token use per item is saved with the item.
+Output: runs/<run>/answers.jsonl, ready to submit.
 """
 import argparse
 import io
@@ -38,6 +39,7 @@ def main():
     ap = common_args(argparse.ArgumentParser())
     ap.add_argument("--effort", default="medium", help="model_reasoning_effort: low, medium, high, xhigh")
     ap.add_argument("--sandbox", default="workspace-write")
+    ap.add_argument("--windows-sandbox", default="unelevated", help="Windows only: unelevated or elevated")
     a = ap.parse_args()
     exe = shutil.which("codex")
     if not exe:
@@ -51,8 +53,11 @@ def main():
         fd, last = tempfile.mkstemp(prefix="last_", suffix=".txt", dir=work)
         os.close(fd)
         cmd = [exe, "exec", "--ignore-user-config", "-m", a.model, "-c", f"model_reasoning_effort={a.effort}",
-               "--sandbox", a.sandbox, "--skip-git-repo-check", "--ephemeral", "-C", ROOT,
-               "--output-schema", schema, "-o", last, "--json", "-"]
+               "-c", 'approval_policy="never"', "--sandbox", a.sandbox]
+        if os.name == "nt":  # without a Windows sandbox mode every shell command is rejected
+            cmd += ["-c", f'windows.sandbox="{a.windows_sandbox}"']
+        cmd += ["--skip-git-repo-check", "--ephemeral", "-C", ROOT,
+                "--output-schema", schema, "-o", last, "--json", "-"]
         try:
             rc, out, err = run_process(cmd, prompt, a.timeout)
             with io.open(last, encoding="utf-8", errors="replace") as f:
@@ -60,6 +65,8 @@ def main():
         finally:
             if os.path.exists(last):
                 os.remove(last)
+        if "blocked by policy" in err and '"ranking":[]' in final.replace(" ", ""):
+            raise RuntimeError("Codex rejected the agent's shell commands (sandbox policy); check the sandbox options")
         if not final.strip():
             classify_failure(out[-4000:] + "\n" + err[-4000:])
             raise RuntimeError(f"codex exited {rc}: {(err or out)[-200:]}")

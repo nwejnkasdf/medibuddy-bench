@@ -181,7 +181,8 @@ def run_all(split, run_name, solve, workers=4, limit=None, only=None, max_worker
         if not os.path.exists(p):
             return False
         with io.open(p, encoding="utf-8") as f:
-            return not json.load(f).get("error")
+            rec = json.load(f)
+        return not rec.get("error") and bool(rec.get("ranking"))
 
     todo = [it for it in items if not finished(it)]
     print(f"{run_name}: {len(items) - len(todo)} done, {len(todo)} to run, "
